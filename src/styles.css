@@ -1,0 +1,345 @@
+/* Weather App Styles */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Animation keyframes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  min-height: 100vh;
+  padding: 20px;
+  background-attachment: fixed;
+}
+
+/* Search Section */
+#search-div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+#search-location {
+  padding: 12px 16px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  width: 300px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+#search-location:focus {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+button[data-element='submit-button'] {
+  padding: 12px 24px;
+  font-size: 16px;
+  background: #00b894;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+button[data-element='submit-button']:hover {
+  background: #00a085;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Temperature Toggle Button */
+#temp-toggle,
+.temp-toggle-btn {
+  padding: 12px 16px;
+  font-size: 16px;
+  background: #e17055;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  min-width: 50px;
+  font-weight: bold;
+  margin-left: 10px;
+  font-family: inherit;
+  outline: none;
+}
+
+#temp-toggle:hover,
+.temp-toggle-btn:hover {
+  background: #d63031;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+#temp-toggle:active,
+.temp-toggle-btn:active {
+  transform: translateY(0px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#temp-toggle:focus,
+.temp-toggle-btn:focus {
+  box-shadow: 0 0 0 3px rgba(225, 112, 85, 0.3);
+}
+
+/* Loading Dialog */
+#load-screen-dialog {
+  border: none;
+  border-radius: 15px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+
+#load-screen-dialog img {
+  width: 50px;
+  height: 50px;
+  animation: pulse 1.5s ease-in-out infinite;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Main Container */
+#main-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* Container Cards */
+.container-div {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.container-div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* Primary Conditions */
+.primary-conditions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+#location-condition-div h2 {
+  font-size: 24px;
+  color: #2d3436;
+  margin-bottom: 5px;
+}
+
+#location-condition-div h3 {
+  font-size: 18px;
+  color: #636e72;
+  font-weight: 400;
+}
+
+#main-icon {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+  animation: float 3s ease-in-out infinite;
+}
+
+#main-temp-div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#main-temp-div h2 {
+  font-size: 20px;
+  color: #2d3436;
+}
+
+#main-temp-div h3 {
+  font-size: 36px;
+  color: #0984e3;
+  font-weight: bold;
+}
+
+/* Secondary Conditions */
+.secondary-conditions-div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.secondary-condition {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 15px;
+  transition: all 0.3s ease;
+}
+
+.secondary-condition:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.02);
+}
+
+.secondary-condition svg {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.secondary-condition h3 {
+  font-size: 14px;
+  color: #636e72;
+  margin-bottom: 5px;
+}
+
+.secondary-condition h4 {
+  font-size: 18px;
+  color: #2d3436;
+  font-weight: bold;
+}
+
+/* Forecast Container */
+.forecast-container {
+  text-align: center;
+}
+
+.forecast-container h3 {
+  font-size: 20px;
+  color: #2d3436;
+  margin-bottom: 20px;
+}
+
+.forecast-div {
+  display: inline-block;
+  margin: 10px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 15px;
+  min-width: 80px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.forecast-div:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.forecast-day {
+  font-size: 14px;
+  color: #636e72;
+  margin-bottom: 10px;
+}
+
+.forecast-img {
+  width: 40px;
+  height: 40px;
+  margin: 10px 0;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.forecast-temp {
+  font-size: 16px;
+  color: #2d3436;
+  font-weight: bold;
+}
+
+.visibility {
+  display: none;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  #search-location {
+    width: 250px;
+  }
+
+  .primary-conditions {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .secondary-conditions-div {
+    grid-template-columns: 1fr;
+  }
+
+  .forecast-div {
+    margin: 5px;
+    min-width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  #search-location {
+    width: 200px;
+  }
+
+  .container-div {
+    padding: 15px;
+  }
+}

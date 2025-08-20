@@ -21,7 +21,7 @@
   "bugs": {
     "url": "git@github.com:saifali17x/Weather-App.git"
   },
-  "homepage": "https://github.com/saifali17x/template-project#readme",
+  "homepage": "https://github.com/saifali17x/Weather-App#readme",
   "devDependencies": {
     "@eslint/js": "^9.32.0",
     "css-loader": "^7.1.2",
